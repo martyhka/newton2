@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Второй закон Ньютона - Дополнительные задачи</title>
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: linear-gradient(
+          135deg,
+          #f7dc6f 0%,
+          #aed581 30%,
+          #81c784 60%,
+          #c8e6c9 100%
+        );
+        min-height: 100%;
+        color: #2e7d32;
+      }
+
+      html {
+        height: 100%;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        text-align: center;
+        color: #1b5e20;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        background: linear-gradient(45deg, #2e7d32, #388e3c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .student-info {
+        background: rgba(255, 248, 225, 0.9);
+        border: 2px solid rgba(46, 125, 50, 0.3);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 40px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(46, 125, 50, 0.2);
+      }
+
+      .student-name {
+        font-size: 1.4rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #1b5e20;
+      }
+
+      .formula-section {
+        background: rgba(255, 248, 225, 0.9);
+        border: 2px solid rgba(46, 125, 50, 0.3);
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 40px;
+        box-shadow: 0 8px 25px rgba(46, 125, 50, 0.2);
+      }
+
+      .formula-title {
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 25px;
+        color: #1b5e20;
+        border-bottom: 3px solid rgba(46, 125, 50, 0.3);
+        padding-bottom: 15px;
+      }
+
+      .formulas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .formula-box {
+        background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        border: 2px solid rgba(46, 125, 50, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .formula-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3);
+      }
+
+      .formula {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #1b5e20;
+        margin-bottom: 10px;
+      }
+
+      .formula-description {
+        font-size: 1rem;
+        color: #2e7d32;
+        line-height: 1.4;
+      }
+
+      .test-section {
+        background: rgba(255, 248, 225, 0.9);
+        border: 2px solid rgba(46, 125, 50, 0.3);
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 40px;
+        box-shadow: 0 8px 25px rgba(46, 125, 50, 0.2);
+      }
+
+      .test-title {
+        font-size: 2rem;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 35px;
+        color: #1b5e20;
+        border-bottom: 3px solid rgba(46, 125, 50, 0.3);
+        padding-bottom: 15px;
+      }
+
+      .question {
+        background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%);
+        border-left: 6px solid #4caf50;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 0 15px 15px 0;
+        box-shadow: 0 5px 15px rgba(46, 125, 50, 0.15);
+        transition: transform 0.2s ease;
+      }
+
+      .question:hover {
+        transform: translateX(5px);
+      }
+
+      .question-number {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #2e7d32;
+        margin-bottom: 15px;
+      }
+
+      .question-text {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        font-weight: 500;
+        line-height: 1.6;
+        color: #1b5e20;
+      }
+
+      .answer-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .answer-input {
+        padding: 15px 20px;
+        border: 3px solid rgba(76, 175, 80, 0.4);
+        border-radius: 12px;
+        font-size: 1.1rem;
+        background: rgba(255, 255, 255, 0.9);
+        color: #1b5e20;
+        transition: all 0.3s ease;
+        min-width: 150px;
+      }
+
+      .answer-input:focus {
+        outline: none;
+        border-color: #4caf50;
+        box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+        background: white;
+      }
+
+      .answer-input::placeholder {
+        color: rgba(46, 125, 50, 0.6);
+      }
+
+      .answer-input:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .check-button {
+        background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+        color: white;
+        border: none;
+        padding: 18px 40px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: 30px auto;
+        display: block;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+      }
+
+      .check-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+      }
+
+      .check-button:disabled {
+        background: #a5d6a7;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .result {
+        text-align: center;
+        font-size: 1.4rem;
+        font-weight: bold;
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 25px;
+        display: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .result.show {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .grade-2 {
+        background: linear-gradient(135deg, #ffcdd2 0%, #ef9a9a 100%);
+        color: #c62828;
+        border: 2px solid #e57373;
+      }
+      .grade-3 {
+        background: linear-gradient(135deg, #ffe0b2 0%, #ffcc80 100%);
+        color: #ef6c00;
+        border: 2px solid #ffb74d;
+      }
+      .grade-4 {
+        background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+        color: #f57c00;
+        border: 2px solid #ffcc80;
+      }
+      .grade-5 {
+        background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+        color: #2e7d32;
+        border: 2px solid #81c784;
+      }
+
+      .progress-section {
+        background: rgba(255, 248, 225, 0.9);
+        border: 2px solid rgba(46, 125, 50, 0.3);
+        border-radius: 20px;
+        padding: 35px;
+        margin-top: 40px;
+        box-shadow: 0 8px 25px rgba(46, 125, 50, 0.2);
+      }
+
+      .progress-title {
+        font-size: 2rem;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 30px;
+        color: #1b5e20;
+        border-bottom: 3px solid rgba(46, 125, 50, 0.3);
+        padding-bottom: 15px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        border: 2px solid rgba(46, 125, 50, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #1b5e20;
+      }
+
+      .stat-label {
+        font-size: 1rem;
+        color: #2e7d32;
+        margin-top: 8px;
+        font-weight: 500;
+      }
+
+      .solution-hint {
+        background: linear-gradient(135deg, #fff9c4 0%, #f0f4c3 100%);
+        border: 2px solid rgba(205, 220, 57, 0.4);
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 15px;
+        font-size: 0.95rem;
+        color: #33691e;
+        display: none;
+      }
+
+      .solution-hint.show {
+        display: block;
+        animation: slideDown 0.3s ease;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          max-height: 0;
+        }
+        to {
+          opacity: 1;
+          max-height: 200px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2rem;
+        }
+
+        .container {
+          padding: 0 10px;
+        }
+
+        .formulas-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .answer-section {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🌟 Второй закон Ньютона - Комплексные задачи</h1>
+
+      <div class="student-info">
+        <div class="student-name">
+          Ученик: <span id="studentName">Приветствую вас умники и умницы</span>
+        </div>
+        <div>
+          Класс: 9-10 | Дата: <span id="currentDate"></span> | Вариант:
+          Дополнительный
+        </div>
+      </div>
+
+      <div class="formula-section">
+        <div class="formula-title">📐 Основные формулы для решения</div>
+        <div class="formulas-grid">
+          <div class="formula-box">
+            <div class="formula">F = ma</div>
+            <div class="formula-description">
+              Второй закон Ньютона<br />F - сила (Н), m - масса (кг), a -
+              ускорение (м/с²)
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="formula">s = v₀t + at²/2</div>
+            <div class="formula-description">
+              Путь при равноускоренном движении<br />s - путь (м), v₀ -
+              начальная скорость (м/с)
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="formula">v = v₀ + at</div>
+            <div class="formula-description">
+              Скорость при равноускоренном движении<br />v - конечная скорость
+              (м/с), t - время (с)
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="formula">v² = v₀² + 2as</div>
+            <div class="formula-description">
+              Связь скорости и пути<br />Используется когда неизвестно время
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-section">
+        <div class="test-title">
+          🎯 Комплексные задачи на второй закон Ньютона
+        </div>
+
+        <div class="question">
+          <div class="question-number">Задача №1</div>
+          <div class="question-text">
+            Санки массой 12 кг тянут силой 36 Н по горизонтали, трение
+            пренебречь. Сколько пути пройдут за 1,5 с, если старт из состояния
+            покоя?
+          </div>
+          <div class="answer-section">
+            <input
+              type="number"
+              step="0.1"
+              class="answer-input"
+              id="q1"
+              placeholder="s = ? м"
+            />
+          </div>
+          <div class="solution-hint" id="hint1">
+            <strong>Подсказка:</strong> Сначала найдите ускорение из F = ma,
+            затем используйте формулу s = at²/2 (v₀ = 0)
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-number">Задача №2</div>
+          <div class="question-text">
+            Постоянная сила разгоняет тележку массой 8 кг. Если за первую
+            секунду тележка прошла 20 м, найдите величину силы.
+          </div>
+          <div class="answer-section">
+            <input
+              type="number"
+              step="1"
+              class="answer-input"
+              id="q2"
+              placeholder="F = ? Н"
+            />
+          </div>
+          <div class="solution-hint" id="hint2">
+            <strong>Подсказка:</strong> Из s = at²/2 найдите ускорение (s = 20
+            м, t = 1 с), затем F = ma
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-number">Задача №3</div>
+          <div class="question-text">
+            На коробку массой 1,5 кг подействовали силой 60 Н. На сколько
+            времени действовала сила, если скорость возросла на 12 м/с?
+          </div>
+          <div class="answer-section">
+            <input
+              type="number"
+              step="0.1"
+              class="answer-input"
+              id="q3"
+              placeholder="t = ? с"
+            />
+          </div>
+          <div class="solution-hint" id="hint3">
+            <strong>Подсказка:</strong> Найдите ускорение a = F/m, затем из v =
+            at найдите время (Δv = 12 м/с)
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-number">Задача №4</div>
+          <div class="question-text">
+            Грузовик массой 3 т двигался со скоростью 54 км/ч и остановился
+            через 30 м торможения. Определите модуль тормозящей силы (считать
+            постоянной).
+          </div>
+          <div class="answer-section">
+            <input
+              type="number"
+              step="1"
+              class="answer-input"
+              id="q4"
+              placeholder="F = ? Н"
+            />
+          </div>
+          <div class="solution-hint" id="hint4">
+            <strong>Подсказка:</strong> Переведите 54 км/ч в м/с, найдите
+            ускорение из v² = v₀² + 2as, затем F = ma
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-number">Задача №5</div>
+          <div class="question-text">
+            Брусок массой 5 кг тянут по гладкой горизонтальной поверхности силой
+            100 Н, направленной под углом 45° к горизонту. Найдите ускорение,
+            если cos a = sin a= 0.7
+          </div>
+          <div class="answer-section">
+            <input
+              type="number"
+              step="0.1"
+              class="answer-input"
+              id="q5"
+              placeholder="a = ? м/с²"
+            />
+          </div>
+          <div class="solution-hint" id="hint5">
+            <strong>Подсказка:</strong> Найдите горизонтальную составляющую
+            силы: Fx = F·cos(45°), затем a = Fx/m
+          </div>
+        </div>
+
+        <button class="check-button" onclick="checkAnswers()">
+          🔍 Проверить все ответы
+        </button>
+        <div class="result" id="mainResult"></div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-title">📊 Результаты решения</div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="correctCount">0</div>
+            <div class="stat-label">Правильных ответов</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="finalGrade">0</div>
+            <div class="stat-label">Итоговая оценка</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="accuracy">0%</div>
+            <div class="stat-label">Точность решения</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="timeSpent">0</div>
+            <div class="stat-label">Время (мин)</div>
+          </div>
+        </div>
+
+        <div id="detailedResults"></div>
+      </div>
+    </div>
+
+    <script>
+      // Правильные ответы
+      const correctAnswers = [6.75, 320, 0.3, 3750, 14];
+      const startTime = Date.now();
+      let isChecked = false;
+
+      // Инициализация даты
+      document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("ru-RU");
+
+      function checkAnswers() {
+        if (isChecked) return;
+
+        let correctCount = 0;
+        const userAnswers = [];
+        const results = [];
+
+        // Проверка каждого ответа
+        for (let i = 1; i <= 5; i++) {
+          const input = document.getElementById(`q${i}`);
+          const userAnswer = parseFloat(input.value);
+          userAnswers.push(userAnswer);
+
+          const isCorrect =
+            Math.abs(userAnswer - correctAnswers[i - 1]) <=
+            correctAnswers[i - 1] * 0.05; // 5% погрешность
+
+          if (isCorrect) {
+            correctCount++;
+            input.style.borderColor = "#4caf50";
+            input.style.backgroundColor = "rgba(76, 175, 80, 0.1)";
+            results.push({
+              question: i,
+              status: "correct",
+              userAnswer: userAnswer,
+              correctAnswer: correctAnswers[i - 1],
+            });
+          } else {
+            input.style.borderColor = "#f44336";
+            input.style.backgroundColor = "rgba(244, 67, 54, 0.1)";
+            results.push({
+              question: i,
+              status: "incorrect",
+              userAnswer: userAnswer,
+              correctAnswer: correctAnswers[i - 1],
+            });
+
+            // Показать подсказку для неправильного ответа
+            document.getElementById(`hint${i}`).classList.add("show");
+          }
+
+          input.disabled = true;
+        }
+
+        // Определение оценки
+        let grade;
+        if (correctCount <= 1) {
+          grade = 2;
+        } else if (correctCount === 2) {
+          grade = 3;
+        } else if (correctCount === 3 || correctCount === 4) {
+          grade = 4;
+        } else {
+          grade = 5;
+        }
+
+        // Расчет времени
+        const timeSpent = Math.round((Date.now() - startTime) / 60000);
+        const accuracy = Math.round((correctCount / 5) * 100);
+
+        // Обновление статистики
+        document.getElementById("correctCount").textContent = correctCount;
+        document.getElementById("finalGrade").textContent = grade;
+        document.getElementById("accuracy").textContent = accuracy + "%";
+        document.getElementById("timeSpent").textContent = timeSpent;
+
+        // Показать основной результат
+        const resultDiv = document.getElementById("mainResult");
+        let message, className;
+
+        switch (grade) {
+          case 2:
+            message = "Неудовлетворительно - требуется дополнительное изучение";
+            className = "grade-2";
+            break;
+          case 3:
+            message = "Удовлетворительно - базовые знания есть";
+            className = "grade-3";
+            break;
+          case 4:
+            message = "Хорошо - хорошее понимание материала";
+            className = "grade-4";
+            break;
+          case 5:
+            message = "Отлично - превосходное знание физики!";
+            className = "grade-5";
+            break;
+        }
+
+        resultDiv.innerHTML = `
+                <div style="font-size: 1.6rem; margin-bottom: 15px;">
+                    Правильных ответов: ${correctCount} из 5
+                </div>
+                <div style="font-size: 1.4rem; margin-bottom: 15px;">
+                    Оценка: ${grade} - ${message}
+                </div>
+                <div style="font-size: 1.1rem;">
+                    ${
+                      grade === 5
+                        ? "🎉 Превосходная работа! Вы отлично владеете вторым законом Ньютона!"
+                        : grade >= 4
+                        ? "👍 Хорошая работа! Продолжайте изучать физику!"
+                        : grade === 3
+                        ? "📚 Неплохо, но стоит повторить формулы и больше практиковаться!"
+                        : "💪 Изучите теорию внимательнее и решите больше задач!"
+                    }
+                </div>
+            `;
+
+        resultDiv.className = `result show ${className}`;
+
+        // Показать детальные результаты
+        showDetailedResults(results);
+
+        // Заблокировать кнопку
+        const checkButton = document.querySelector(".check-button");
+        checkButton.disabled = true;
+        checkButton.textContent = "✅ Проверка завершена";
+
+        isChecked = true;
+      }
+
+      function showDetailedResults(results) {
+        const detailedDiv = document.getElementById("detailedResults");
+        const taskNames = [
+          "Движение санок под действием силы",
+          "Поиск силы по пройденному пути",
+          "Время действия силы",
+          "Торможение грузовика",
+          "Сила под углом к горизонту",
+        ];
+
+        let html =
+          '<h3 style="color: #1b5e20; margin-bottom: 20px;">Детальный анализ решений:</h3>';
+
+        results.forEach((result, index) => {
+          const statusIcon = result.status === "correct" ? "✅" : "❌";
+          const statusColor =
+            result.status === "correct" ? "#4caf50" : "#f44336";
+
+          html += `
+                    <div style="background: rgba(255,255,255,0.7); padding: 15px; margin-bottom: 15px; border-radius: 10px; border-left: 4px solid ${statusColor};">
+                        <div style="font-weight: bold; color: #1b5e20; margin-bottom: 8px;">
+                            ${statusIcon} Задача ${result.question}: ${
+            taskNames[index]
+          }
+                        </div>
+                        <div style="color: #2e7d32;">
+                            Ваш ответ: <strong>${
+                              result.userAnswer || "не указан"
+                            }</strong> | 
+                            Правильный ответ: <strong>${
+                              result.correctAnswer
+                            }</strong>
+                        </div>
+                    </div>
+                `;
+        });
+
+        detailedDiv.innerHTML = html;
+      }
+
+      // Добавление обработчиков для показа подсказок при фокусе
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`q${i}`).addEventListener("focus", function () {
+          if (!isChecked) {
+            document.getElementById(`hint${i}`).classList.add("show");
+          }
+        });
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'99300090c5686e90',t:'MTc2MTIwOTU4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
